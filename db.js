@@ -24,6 +24,7 @@ const count = db.prepare(`SELECT COUNT(*) AS total FROM pets`).get();
 if (count.total === 0){
     const insert = db.prepare(`INSERT INTO pets (name, species, age, price, available)` + `VALUES(?,?,?,?,?)`)
     insert.run("Tim","Tom","12","45.99",1);
+    insert.run("Tony","Tabatha","99","69.69",0);
 }
 
 module.exports = db
