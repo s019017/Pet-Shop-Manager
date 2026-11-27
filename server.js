@@ -29,15 +29,20 @@ app.get('/api/pets/:id', (req,res) => {
         const pet = db.prepare(`
             SELECT * FROM pets WHERE id = ?
         `).get(id);
+        
+        
+        if (!pet){
+        res.status(404).json({ error: "'Pet not found"});
+        }
+
+
         res.json(pet);
     } else {
         res.status(400,"ID must be a whole number")
         res.send("Error! ID must be a whole number.")
     };
 
-    if (!pet){
-        res.status(404).json({ error: "'Pet not found"});
-    }
+    
 })
 
 /**
@@ -69,7 +74,29 @@ app.post('/api/pets', (req,res) => {
     res.status(201).json({ id: result.lastInsertRowid});
 })
 
+app.put('/api/pets/:id', (req,res) => {
+    const error = validatePet(req.body);
+    if(error) return res.status(400).json({error:error});
 
+    const result = db.prepare(`
+        UPDATE pets SET name = ?, species = ?, age = ?, price = ?, available = ? WHERE id = ?
+        `).run(req.body.name,req.body.species,req.body.age,req.body.price,
+            req.body.available ? 1 : 0, req.params.id);
+
+    if (result.changes === 0) return res.status(404).json({error:'Pet not found'});
+
+    res.json({ message: 'Pet Updated'})
+})
+
+app.delete('/api/pets/:id', (req,res) => {
+    const result = db.prepare(`
+        DELETE FROM pets WHERE id = ?
+        `).run(req.params.id)
+    
+    if (result.changes === 0) return res.status(404).json({error:'Pet not found'});
+
+    return res.json({message:'Pet deleted'})
+})
 
 app.listen(PORT, (req, res) => {
     console.log(`Running at localhost:${PORT}`);
