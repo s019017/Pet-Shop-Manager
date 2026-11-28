@@ -1,7 +1,9 @@
 /*
  * server.js  (YOU WRITE THIS FILE - Steps 4 and 5 of the guide)
- * Express server with the 5 CRUD routes for the pets table.
- * Delete this box and start with your own file header comment.
+ * Handles all html requests including POST (adding products), DELETE (removing products),
+ * PUT (updating products) and GET (fetching products).
+ * Jack Murden
+ * 28/11/2026
  */
 
 // import modules
@@ -11,7 +13,11 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 const db = require('./db');
 
-// Type validation for the parameter to ensure it is a number
+/**
+ * Type validation for the parameter to ensure it is a number
+ * @param {*} id The intended parameter for this function is a product ID
+ * @returns 
+ */
 const intID = (id) => {
     const idCheck = Number(id);
     return idCheck ? idCheck : null;

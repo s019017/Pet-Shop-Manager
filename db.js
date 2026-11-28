@@ -1,7 +1,8 @@
 /*
  * db.js  (YOU WRITE THIS FILE - Step 3 of the guide)
- * Connects to the SQLite database (pets.db) and creates the pets table.
- * Delete this box and start with your own file header comment.
+ * Creates (if doesn't already exist) and exports database
+ * Jack Murden
+ * 28/11/2026
  */
 
 // imports better-sqlite3 module

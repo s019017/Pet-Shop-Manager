@@ -1,9 +1,8 @@
 /*
  * script.js  (GIVEN TO YOU - do not change the code)
- * YOUR TASK (Step 7):
- *   1. Replace this box with a file header comment (file name, what it does, your name, date).
- *   2. Add a JSDoc comment above EVERY function (what it does, @param, @returns).
- *   3. Add a line comment above every important line, in your own words.
+ * Holds the functions for the form and submitting of requests across the website
+ * Jack Murden
+ * 28/11/2026
  */
 
 // Stores commonly used elements as variables for easier + more efficient referencing later
